@@ -1,0 +1,7 @@
+name = "squareFive"
+version = "0.1.0"
+defaultTargets = ["SquareFive"]
+
+[[lean_lib]]
+name = "SquareFive"
+globs = ["SquareFive.+"]

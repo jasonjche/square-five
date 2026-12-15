@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A change of minimizer for five integers with square pair sums"
+  description: >-
+    Consider five distinct integers for which all ten pair sums are perfect
+    squares, allowing zero. The sum of the pth powers of the pair sums has
+    a unique minimizing set for every positive integer p. It is
+    {-4878, 4978, 6903, 12978, 31122} through p = 11 and
+    {-5998, 7847, 9842, 11474, 30962} from p = 12 onward.
+    We establish this by comparing sums of the k largest entries for all
+    k from 1 to 5. The first three sets in order of signed total, tabulated
+    by Jean Lagrange from computations of Jean-Louis Nicolas, suffice for a
+    more general result. For any nondecreasing discretely convex integer
+    costs applied separately to entries and pair sums, both of the first
+    two sets cost at most the third, which minimizes cost among the remaining
+    sets. A kernel-checked finite enumeration and a bound on the average
+    remove any restriction on the size of the integers.
+  authors: ["Jason He"]
+  responsible_maintainers: ["Jason He"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D09", "11D72"]
+
+sources:
+  - title: "Cinq nombres dont les sommes deux à deux sont des carrés"
+    authors: ["Jean Lagrange"]
+    contributors:
+      - name: "Jean-Louis Nicolas"
+        role: "Computed the five-element solutions used in the table."
+    type: paper
+    id: "https://www.numdam.org/item/SDPP_1970-1971__12__A14_0/"
+    location: "Séminaire Delange–Pisot–Poitou 12 (1970–1971), exposé 20, §6(c), table on p. 20-08, rows 1–3."
+    relationship: independently-proves
+    note: >-
+      The signed minimum and first three rows are historical. The proof
+      obtains their order among all solutions without a primitivity assumption
+      and adds comparisons of all five upper partial sums.
+  - title: "On Sets of Integers where Each Pair Sums to a Square"
+    type: paper
+    authors: ["Allan J. MacLeod"]
+    id: "https://arxiv.org/abs/0909.1666v1"
+    location: "Section 2, Table 3, p. 4 (2009)."
+    relationship: background
+    note: "Lists these sets using the sum of absolute values, so the second and third change places."
+  - title: "Math Magic, October 2010"
+    type: web discussion
+    authors: ["Erich Friedman"]
+    id: "https://erich-friedman.github.io/mathmagic/1010.html"
+    relationship: background
+    note: "Context for the earlier work on extremal square sums."
+
+related_formalizations:
+  - id: "sha256:8c5b2f648353f47deb947eba1a32216b03f1245ef01289293050eb7ff7bcdf68"
+    relationship: adapts
+    note: >-
+      Local archive five-integers-lean.zip, Lean 4.24.0, concerning square
+      and triangular sums. The present proof ports and adapts the bitset
+      enumeration to a different bound and objective. The convex inequalities
+      and exponent comparison are separate arguments.
+
+status:
+  scope: >-
+    The three statements use increasing signed integers. Zero is allowed
+    as a square. The convex costs are integer-valued on all integers with
+    nonnegative, nondecreasing first differences. They may have ties.
+    The power theorem is for positive integer exponents only. No statement
+    is made for six entries, for positive entries alone, or for real exponents.
+    Priority of the extensions is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Literature lookup, exploratory C++ enumeration, Python scripts,
+        Lean 4.35.0 with Std, omega, decide and decide +kernel, Lake
+        Comparator and con-ron.
+      prompting_notes: "A human requested a research problem suited to Lean and Palomar."
+  notes: >-
+    The human directed the project and requested kernel checking. Codex
+    formulated the optimization question, conducted the search, wrote and
+    checked the proofs and prepared the account. The enumeration adapts
+    code from an earlier local Lean 4.24 development on square and triangular
+    sums in five-element sets. All code needed for these results is included.
+
+fidelity:
+  divergences: >-
+    The historical table lists primitive examples. The formal statements
+    cover all admissible sets. The upper partial sums, convex cost bound
+    and power comparison are extensions developed here. The full table
+    and the parametrizations in the sources are outside the scope.
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: >-
+    No independent human review. Local checks include Lean compilation,
+    an axiom audit, unsandboxed Lake Comparator on macOS, con-ron on the
+    proof export and a separate enumeration by differences of squares.
+
+alignment:
+  namespace: SquareFive
+  statements:
+    - source: "Lagrange §6(c), first three rows, with upper partial sum bounds"
+      lean: SquareFive.frontier
+      module: SquareFive.Frontier
+      status: proved
+    - source: "README, Convex costs"
+      lean: SquareFive.convexFrontier
+      module: SquareFive.Comparison
+      status: proved
+    - source: "README, Power sums"
+      lean: SquareFive.powerSwitch
+      module: SquareFive.Solution
+      status: proved

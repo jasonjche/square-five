@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SquareFive.Challenge",
+  "solution_module": "SquareFive.Solution",
+  "theorem_names": ["SquareFive.frontier", "SquareFive.convexFrontier", "SquareFive.powerSwitch"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
